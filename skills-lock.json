@@ -1,0 +1,23 @@
+{
+  "version": 2,
+  "skills": {
+    "3d-web-experience": {
+      "source": "omer-metin/skills-for-antigravity",
+      "sourceType": "github",
+      "skillPath": "skills/3d-web-experience/SKILL.md",
+      "computedHash": "f65ee97ab9782c8127c9d18c796895c968fd3417c089c762a51b1fd184fd8ddf"
+    },
+    "code-quality": {
+      "source": "omer-metin/skills-for-antigravity",
+      "sourceType": "github",
+      "skillPath": "skills/code-quality/SKILL.md",
+      "computedHash": "3d91c901e8893097e19f43ccb3149195356a3e836838ad20665ea59c9507a67a"
+    },
+    "color-theory": {
+      "source": "omer-metin/skills-for-antigravity",
+      "sourceType": "github",
+      "skillPath": "skills/color-theory/SKILL.md",
+      "computedHash": "456d299d7e955bb3767d8cd8b8ff30fbf222d85cb4ee83f66ca36cbd6453342f"
+    }
+  }
+}
