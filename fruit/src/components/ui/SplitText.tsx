@@ -12,6 +12,7 @@ interface SplitTextProps {
   duration?: number;
   ease?: [number, number, number, number];
   viewportOnce?: boolean;
+  isVisible?: boolean;
 }
 
 const DEFAULT_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
@@ -26,13 +27,19 @@ export const SplitText: React.FC<SplitTextProps> = ({
   stagger = 0.05,
   duration = 0.8,
   ease = DEFAULT_EASE,
-  viewportOnce = true,
+  isVisible = true,
 }) => {
   const containerVariants: Variants = {
-    hidden: {},
+    hidden: {
+      transition: {
+        staggerChildren: stagger * 0.6,
+        staggerDirection: -1, // Reverses character/word order on vanish
+      },
+    },
     visible: {
       transition: {
         staggerChildren: stagger,
+        staggerDirection: 1,
         delayChildren: delay,
       },
     },
@@ -40,11 +47,15 @@ export const SplitText: React.FC<SplitTextProps> = ({
 
   const itemVariants: Variants = {
     hidden: {
-      transform: "translateY(115%)",
+      y: "115%",
       opacity: 0,
+      transition: {
+        duration: duration * 0.6,
+        ease: [0.4, 0, 1, 1],
+      },
     },
     visible: {
-      transform: "translateY(0%)",
+      y: "0%",
       opacity: 1,
       transition: {
         duration,
@@ -56,15 +67,11 @@ export const SplitText: React.FC<SplitTextProps> = ({
   const words = text.split(" ");
 
   return (
-    <Component
-      aria-label={text}
-      className={`inline-block ${className}`}
-    >
+    <Component aria-label={text} className={`inline-block ${className}`}>
       <motion.span
         variants={containerVariants}
         initial="hidden"
-        whileInView="visible"
-        viewport={{ once: viewportOnce, amount: 0.2 }}
+        animate={isVisible ? "visible" : "hidden"}
         className="inline"
       >
         {words.map((word, wordIndex) => {
@@ -99,7 +106,9 @@ export const SplitText: React.FC<SplitTextProps> = ({
           // splitBy === "words"
           return (
             <React.Fragment key={`${word}-${wordIndex}`}>
-              <span className={`inline-block overflow-hidden align-top ${wordClassName}`}>
+              <span
+                className={`inline-block overflow-hidden align-top ${wordClassName}`}
+              >
                 <motion.span
                   aria-hidden="true"
                   variants={itemVariants}
