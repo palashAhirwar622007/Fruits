@@ -85,3 +85,13 @@ html.lenis, html.lenis body {
     0 1px 0 0 color-mix(in srgb, var(--fruit-primary) 55%, var(--fruit-accent)),
     0 2px 6px -1px color-mix(in srgb, var(--fruit-accent) 25%, transparent);
 }
+
+.bento-hover-shadow {
+  transition:
+    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bento-hover-shadow:hover {
+  box-shadow: 8px 8px 0px 0px var(--bento-shadow-color, var(--fruit-secondary));
+}
